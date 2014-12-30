@@ -2,6 +2,7 @@ Welcome to the weather-geoLocation wiki!
 
 The file structure is simple and as follows:
  - scripts/location-script.js
+ - styles/location-style.js
  - geo-location.html
 
 The code uses jquery for DOM manipulation and bootstrap for styling. Both can be added locally or within hosted CDN.
