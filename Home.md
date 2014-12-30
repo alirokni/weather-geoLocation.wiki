@@ -9,13 +9,16 @@ The code uses jquery for DOM manipulation and bootstrap for styling. Both can be
 
 The JSON data is provided by http://openweathermap.org/ and an API key (APPID) is used as a parameter to request a url for asynchronous call to api.
 
-In the application, The main function checks for support of geolocation (html5). If supported, getCurrentPosition() method is used to get the current position. The success function displays coordinates and calls passLocationCoordination() with latitude and longitude as parameters to get the openweathermap api with geo location coordination.
+On load, intialCityWeatherReport() is executed with an initial city to show the weather as  a starting point. On DOM ready, click event handler of buttons will call either findMyLocationWeather() or searchLocationEnter().
+findMyLocationWeather() checks for support of geolocation (html5). If supported, getCurrentPosition() method is used to get the current position. The success function displays coordination and calls findLocationCoordination() with latitude and longitude as parameters. the latter shows and hides related messages and calls call openWeatherApi via searchGetLocation(). The failure for findMyLocationWeather() shows error code and message on case of PERMISSION DENIED, otherwise, a search function is called.
 
-The failure function show error code and message on case of PERMISSION DENIED, otherwise, a search function is called.
+The function searchLocationEnter() provides a search box and user can enter name of the city, country or zip-code. Search will create a query for passing the data to searchGetLocation().
 
-The function searchLocationEnte() provides a search box and user can enter name of the city, country or zip-code. Search will create a query for getting the data from openweathermap api.
+Finally, function searchGetLocation() is using query paramters to get the JSON data and displays the result if there is no error. it uses helper functions as followings:
+ - accessLocation() // helper function to build weather query parameter
+ - SetMessageTimer() // helper function for showing messages in a timely fashion
+ - KelvinToFahrenheit() // helper function for temperature conversion of Kelvin to Fahrenheit
 
-Finally, function passSearchLocation() is using query paramters to get the JSON data and displays the result if there is no error.
 
 
   
